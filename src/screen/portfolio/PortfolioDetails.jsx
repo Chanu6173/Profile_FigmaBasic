@@ -7,7 +7,7 @@ export const PortfolioDetails = () => {
       {projectsDetails.map((project) => (
         <div className="popup_content_area" key={project.id}>
           <div className="popup_modal_img">
-            <img src="../images/portfolio/p4.jpg" alt="" />
+            <img src="/images/portfolio/p4.png" alt="" />
           </div>
 
           <div className="popup_modal_content">

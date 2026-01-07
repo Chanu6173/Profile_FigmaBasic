@@ -26,7 +26,7 @@ export const Portfolio = () => {
               {projects.map((project) => (
                 <div className="portfolio-item branding" key={project.id}>
                   <div className="image-box">
-                    <img src={project.cover} alt="" />
+                    {project.cover && <img src={project.cover} alt={project.title} />}
                   </div>
                   <div className="content-box">
                     <NavLink to="/details">

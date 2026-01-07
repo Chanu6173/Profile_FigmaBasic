@@ -14,7 +14,7 @@ function App() {
   }, []);
 
   return (
-    <>
+    <BrowserRouter>
       {showLoader && (
         <div className="preloader">
           <svg viewBox="0 0 1000 1000" preserveAspectRatio="none">
@@ -36,30 +36,26 @@ function App() {
       )}
 
       {!showLoader && (
-        <>
-          <BrowserRouter>
-            <Routes>
-              <Route
-                path="/"
-                element={
-                  <Layout>
-                    <Home />
-                  </Layout>
-                }
-              />
-              <Route
-                path="/details"
-                element={
-                  <Layout>
-                    <PortfolioDetails />
-                  </Layout>
-                }
-              />
-            </Routes>
-          </BrowserRouter>
-        </>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Layout>
+                <Home />
+              </Layout>
+            }
+          />
+          <Route
+            path="/details"
+            element={
+              <Layout>
+                <PortfolioDetails />
+              </Layout>
+            }
+          />
+        </Routes>
       )}
-    </>
+    </BrowserRouter>
   );
 }
 

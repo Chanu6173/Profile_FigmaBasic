@@ -1,28 +1,17 @@
-import { FaXTwitter } from "react-icons/fa6";
-import { PiDribbbleLogoFill } from "react-icons/pi";
-import { FaLinkedinIn } from "react-icons/fa";
-import { IoLogoGithub } from "react-icons/io";
-import { hero } from "../../assets/data/data";
+import { FaInstagram, FaLinkedin, FaGithub } from "react-icons/fa";
+import { hero, socialIcons } from "../../assets/data/data";
+
+// Map icon names to React icon components
+const getIconComponent = (iconName, size = 20) => {
+  const iconMap = {
+    FaInstagram: <FaInstagram size={size} />,
+    FaLinkedin: <FaLinkedin size={size} />,
+    FaGithub: <FaGithub size={size} />,
+  };
+  return iconMap[iconName] || null;
+};
 
 export const Hero = () => {
-  const socialIcons = [
-    {
-      id: 1,
-      icon: <FaXTwitter size={17} />,
-    },
-    {
-      id: 2,
-      icon: <PiDribbbleLogoFill size={20} />,
-    },
-    {
-      id: 3,
-      icon: <FaLinkedinIn size={20} />,
-    },
-    {
-      id: 4,
-      icon: <IoLogoGithub size={20} />,
-    },
-  ];
 
   return (
     <>
@@ -54,9 +43,11 @@ export const Hero = () => {
                     Download CV <i className="flaticon-download"></i>
                   </a>
                   <ul className="ul-reset social-icons">
-                    {socialIcons.map((icon, index) => (
+                    {socialIcons.map((social, index) => (
                       <li key={index}>
-                        <a href="#">{icon.icon}</a>
+                        <a href={social.link} target="_blank" rel="noopener noreferrer">
+                          {getIconComponent(social.icon, 20)}
+                        </a>
                       </li>
                     ))}
                   </ul>

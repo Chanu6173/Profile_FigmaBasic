@@ -1,4 +1,15 @@
-import { linklist } from "../../assets/data/data";
+import { FaInstagram, FaLinkedin, FaGithub } from "react-icons/fa";
+import { linklist, socialIcons } from "../../assets/data/data";
+
+// Map icon names to React icon components
+const getIconComponent = (iconName, size = 20) => {
+  const iconMap = {
+    FaInstagram: <FaInstagram size={size} />,
+    FaLinkedin: <FaLinkedin size={size} />,
+    FaGithub: <FaGithub size={size} />,
+  };
+  return iconMap[iconName] || null;
+};
 
 export const Footer = () => {
   return (
@@ -21,6 +32,19 @@ export const Footer = () => {
               </ul>
             </nav>
           </div>
+          {socialIcons.length > 0 && (
+            <div className="footer-social-icons">
+              <ul className="ul-reset social-icons">
+                {socialIcons.map((social, index) => (
+                  <li key={index}>
+                    <a href={social.link} target="_blank" rel="noopener noreferrer">
+                      {getIconComponent(social.icon, 20)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div className="copy-text">
             <p>
               &copy; 2025 All rights reserved by

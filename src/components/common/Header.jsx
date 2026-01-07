@@ -5,7 +5,7 @@ import { IoMenuOutline, IoCloseOutline } from "react-icons/io5"; // Import menu 
 
 export const Header = () => {
   const [isSticky, setIsSticky] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false); // State to track if the menu is open or closed
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -24,8 +24,34 @@ export const Header = () => {
     };
   }, []);
 
+  // Close menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (isMenuOpen && !event.target.closest('.header-menu') && !event.target.closest('.menu-icon')) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    if (isMenuOpen) {
+      document.addEventListener('click', handleClickOutside);
+      // Prevent body scroll when menu is open
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+
+    return () => {
+      document.removeEventListener('click', handleClickOutside);
+      document.body.style.overflow = '';
+    };
+  }, [isMenuOpen]);
+
   const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen); // Toggle menu state
+    setIsMenuOpen(!isMenuOpen);
+  };
+
+  const closeMenu = () => {
+    setIsMenuOpen(false);
   };
 
   return (
@@ -33,17 +59,16 @@ export const Header = () => {
       <header className={`tj-header-area header-absolute ${isSticky ? "sticky" : ""}`}>
         <div className="container flexSB">
           <div className="logo-box">
-            <NavLink to="/">
-              <img src="../images/common/logo.png" alt="logo" />
+            <NavLink to="/" className="logo-text" onClick={closeMenu}>
+              𝓢𝓱𝓪𝓲𝓴𝓱 𝓒𝓱𝓪𝓷𝓾
             </NavLink>
           </div>
-
           <div className={`header-menu ${isMenuOpen ? "open" : ""}`}>
             <nav>
               <ul>
                 {linklist.map((link) => (
                   <li key={link.id}>
-                    <NavLink to={link.link}>{link.text}</NavLink>
+                    <NavLink to={link.link} onClick={closeMenu}>{link.text}</NavLink>
                   </li>
                 ))}
               </ul>
@@ -52,12 +77,12 @@ export const Header = () => {
 
           <div className="flexSB">
             <div className="header-button">
-              <NavLink to="/" className="btn tj-btn-primary">
+              <NavLink to="/" className="btn tj-btn-primary" onClick={closeMenu}>
                 Hire me!
               </NavLink>
             </div>
             <div className="menu-icon" onClick={toggleMenu}>
-              {isMenuOpen ? <IoCloseOutline size={55} /> : <IoMenuOutline size={55} />}
+              {isMenuOpen ? <IoCloseOutline size={32} /> : <IoMenuOutline size={32} />}
             </div>
           </div>
         </div>

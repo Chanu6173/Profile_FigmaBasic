@@ -1,4 +1,4 @@
-import { service } from "../../assets/data/data";
+import { service, skillsData } from "../../assets/data/data";
 import { GoArrowUpRight } from "react-icons/go";
 
 export const Service = () => {
@@ -7,7 +7,7 @@ export const Service = () => {
       <section className="services-section" id="services-section">
         <div className="container">
           <div className="section-header text-center">
-            <h2 className="section-title wow fadeInUp">My Quality Services</h2>
+            <h2 className="section-title wow fadeInUp">My Skills & Services</h2>
             <p className=" wow fadeInUp" data-wow-delay=".4s">
               We put your ideas and thus your wishes in the form of a unique web project that inspires you and you customers.
             </p>
@@ -27,6 +27,20 @@ export const Service = () => {
                   <GoArrowUpRight size={40} />
                 </i>
                 <button className="service-link modal-popup"></button>
+              </div>
+            ))}
+          </div>
+
+          <div className="skills-widget grid6" style={{ marginTop: "60px" }}>
+            {skillsData.map((skill) => (
+              <div className="skill-item" key={skill.id}>
+                <div className="skill-inner">
+                  <div className="icon-box">
+                    <img src={skill.icon} alt={skill.name} />
+                  </div>
+                  <div className="number">{skill.percentage}%</div>
+                </div>
+                <p>{skill.name}</p>
               </div>
             ))}
           </div>

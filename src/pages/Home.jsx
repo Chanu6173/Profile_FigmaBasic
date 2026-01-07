@@ -1,4 +1,4 @@
-import { Contact, Hero, Portfolio, Resume, Service, Skill } from "../utils/Router";
+import { Contact, Hero, Portfolio, Resume, Service } from "../utils/Router";
 
 export const Home = () => {
   return (
@@ -7,7 +7,6 @@ export const Home = () => {
       <Service />
       <Portfolio />
       <Resume />
-      <Skill />
       <Contact />
     </>
   );

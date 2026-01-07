@@ -1,8 +1,5 @@
 export const linklist = [
   { id: 0, text: "Home", link: "/" },
-  { id: 1, text: "Services", link: "/service" },
-  { id: 2, text: "Works", link: "/work" },
-  { id: 3, text: "Resume", link: "/resume" },
   { id: 4, text: "Skills", link: "/skill" },
   { id: 6, text: "Contact", link: "/contact" },
 ];
@@ -15,12 +12,12 @@ export const hero = [
   {
     id: 2,
     title: "Project Completed",
-    text: "5+",
+    text: "10+",
   },
   {
     id: 3,
     title: "Contribution for Orgs",
-    text: "2+",
+    text: "12+",
   },
   {
     id: 4,
@@ -44,37 +41,32 @@ export const service = [
     title: "Full-Stack Solutions",
     text: "I combine powerful backend logic with polished frontend designs to deliver complete end-to-end applications.",
   },
-  {
-    id: 4,
-    title: "AI & TensorFlow",
-    text: "I develop intelligent AI models and ML solutions using TensorFlow, integrating smart automation into real-world applications.",
-  },
 ];
 
 export const projects = [
   {
     id: 1,
-    title: "Expense Tracker App",
-    desc: "An expense tracker app that helps users keep track of their expenses, set budgets, and analyze spending habits.",
-    cover: "../images/portfolio/p1.jpg",
+    title: "Auth System (JWT + MongoDB + Express)",
+    desc: "An end-to-end authentication system implementing JWT-based security with MongoDB and Express.js.",
+    cover: "/images/portfolio/p1.png",
   },
   {
     id: 2,
-    title: "Recipe Sharing App",
-    desc: "A recipe sharing app where users can discover new recipes, share their own recipes, and interact with other food enthusiasts.",
-    cover: "../images/portfolio/p4.jpg",
+    title: "OCR Analyzer Pro",
+    desc: "A neon-themed prototype web app that scans, calibrates, and extracts meaningful data from images.",
+    cover: "/images/portfolio/p4.png",
   },
-  {
-    id: 3,
-    title: "Weather Forecast App",
-    desc: "A weather forecast app that provides users with real-time weather updates, forecasts, and weather alerts for their location.",
-    cover: "../images/portfolio/p5.jpg",
-  },
+  // {
+  //   id: 3,
+  //   title: "Weather Forecast App",
+  //   desc: "A weather forecast app that provides users with real-time weather updates, forecasts, and weather alerts for their location.",
+  //   cover: "/images/portfolio/p5.jpg",
+  // },
   {
     id: 4,
     title: "Finance Management App",
     desc: "A finance management app that helps users manage their finances, track expenses, set financial goals, and analyze spending patterns.",
-    cover: "../images/portfolio/p6.jpg",
+    cover: "/images/portfolio/p6.png",
   },
 ];
 
@@ -91,12 +83,12 @@ export const experienceData = [
     title: "Contributor",
     institute: "tfug bbsr , gdg bbsr",
   },
-  // {
-  //   id: 3,
-  //   time: "2020 - 2022",
-  //   title: "Senior Football Team Captain",
-  //   institute: "Sainik School Bhubaneswar, Odisha",
-  // },
+  {
+    id: 3,
+    time: "2020 - 2022",
+    title: "Senior Football Team Captain",
+    institute: "Sainik School Bhubaneswar, Odisha",
+  },
   {
     id: 4,
     time: "2018 - 2020",
@@ -135,8 +127,6 @@ export const educationData = [
 export const skillsData = [
   { id: 1, name: "Figma", percentage: 92, icon: "../images/skill/s1.svg" },
   // { id: 2, name: "Cloud", percentage: 80, icon: "../images/skill/s2.svg" },
-  // { id: 3, name: "XD", percentage: 85, icon: "../images/skill/s3.svg" },
-  // { id: 4, name: "WordPess", percentage: 99, icon: "../images/skill/s4.svg" },
   { id: 5, name: "React", percentage: 89, icon: "../images/skill/s5.svg" },
   { id: 6, name: "JavaScript", percentage: 93, icon: "../images/skill/s6.svg" },
 ];
@@ -158,12 +148,12 @@ export const projectsDetails = [
       "There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text.",
     approach:
       "There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text. There are many variations of passages of Lorem Ipsum available, but the majority have suffered alteration in some form, by injected humour, or randomised words which don't look even slightly believable. If you are going to use a passage of Lorem Ipsum, you need to be sure there isn't anything embarrassing hidden in the middle of text.",
-    images: ["../images/portfolio/p-gallery-1.jpg", "../images/portfolio/p-gallery-2.jpg", "../images/portfolio/p-gallery-3.jpg", "../images/portfolio/p-gallery-4.jpg"],
+    images: ["/images/portfolio/p-gallery-1.jpg", "/images/portfolio/p-gallery-2.jpg", "/images/portfolio/p-gallery-3.jpg", "/images/portfolio/p-gallery-4.jpg"],
   },
 ];
-// export const socialIcons = [
-//   { icon: "FaInstagram", link: "https://instagram.com" },
-//   { icon: "FaLinkedin", link: "https://linkedin.com/in/shaikhchanu" },
-//   { icon: "FaGithub", link: "https://github.com/Chanu07" }
-// ];
+export const socialIcons = [
+  { icon: "FaInstagram", link: "https://www.instagram.com" },
+  { icon: "FaLinkedin", link: "https://www.linkedin.com/in/shaikhchanu" },
+  { icon: "FaGithub", link: "https://www.github.com/Chanu6173" }
+];
 
